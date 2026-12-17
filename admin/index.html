@@ -10,19 +10,73 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-
     <style>
+      /* =========================================================
+   IMK OPEN TALK — ADMIN DASHBOARD
+   Theme: Crimson Red, Gold & Glassmorphism
+   ========================================================= */
+
       * {
-        box-sizing: border-box;
         margin: 0;
         padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary-deep: #5a0606;
+        --primary-crimson: #8b0000;
+        --accent-gold: #f1c40f;
+        --accent-gold-dark: #c59b27;
+        --white-clean: #ffffff;
+        --text-dark: #2c1a1a;
+        --text-muted: #7d6666;
+        --surface: rgba(255, 255, 255, 0.88);
+        --border: rgba(139, 0, 0, 0.13);
+        --shadow: 0 15px 45px rgba(90, 6, 6, 0.09);
       }
 
       body {
-        font-family: "DM Sans", sans-serif;
-        background: #09090b;
-        color: #f4f4f5;
+        font-family: "Poppins", sans-serif;
+        background:
+          radial-gradient(
+            circle at 10% 20%,
+            rgba(139, 0, 0, 0.07),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 90% 80%,
+            rgba(241, 196, 15, 0.12),
+            transparent 40%
+          ),
+          linear-gradient(135deg, #f9f6f6 0%, #f2eae2 50%, #ebdada 100%);
+        color: var(--text-dark);
+        min-height: 100vh;
         font-size: 14px;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        filter: blur(100px);
+        opacity: 0.18;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      body::before {
+        top: -100px;
+        left: -100px;
+        background: var(--primary-crimson);
+      }
+
+      body::after {
+        bottom: -100px;
+        right: -100px;
+        background: var(--accent-gold);
       }
 
       button,
@@ -39,144 +93,206 @@
         display: none !important;
       }
 
-      /* LOGIN */
+      /* =========================================================
+   LOGIN
+   ========================================================= */
 
       .login-screen {
         min-height: 100vh;
         display: grid;
         place-items: center;
-        padding: 20px;
+        padding: 24px;
       }
 
       .login-card {
         width: 100%;
-        max-width: 400px;
-        background: #111114;
-        border: 1px solid #29292f;
-        border-radius: 16px;
-        padding: 32px;
+        max-width: 430px;
+        padding: 42px;
+        background: var(--surface);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        animation: fadeInUp 0.7s ease;
+      }
+
+      .login-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 25%;
+        width: 50%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent-gold),
+          transparent
+        );
       }
 
       .login-logo {
-        font-size: 15px;
+        font-size: 17px;
         font-weight: 800;
         letter-spacing: 2px;
-        margin-bottom: 35px;
+        color: var(--primary-deep);
+        margin-bottom: 42px;
       }
 
       .login-logo span {
         display: block;
-        color: #888;
+        color: var(--accent-gold-dark);
         font-size: 10px;
-        margin-top: 5px;
+        margin-top: 7px;
+        letter-spacing: 3px;
       }
 
       .login-card h1 {
-        font-size: 25px;
-        margin-bottom: 8px;
+        font-size: 27px;
+        color: var(--primary-deep);
+        margin-bottom: 9px;
       }
 
       .login-card p {
-        color: #92929d;
+        color: var(--text-muted);
         font-size: 12px;
-        line-height: 1.6;
+        line-height: 1.8;
         margin-bottom: 25px;
       }
 
       .field {
-        margin-bottom: 17px;
+        margin-bottom: 19px;
       }
 
       .field label {
         display: block;
         margin-bottom: 8px;
         font-size: 12px;
-        color: #bbb;
+        font-weight: 600;
+        color: var(--primary-deep);
       }
 
       .field input {
         width: 100%;
-        padding: 12px;
-        background: #09090b;
-        border: 1px solid #34343b;
-        border-radius: 8px;
-        color: white;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        color: var(--text-dark);
         outline: none;
+        transition: 0.25s;
       }
 
       .field input:focus {
-        border-color: #aaa;
+        border-color: var(--accent-gold-dark);
+        box-shadow: 0 0 0 4px rgba(241, 196, 15, 0.17);
       }
 
-      /* BUTTONS */
+      /* =========================================================
+   BUTTONS
+   ========================================================= */
 
       .btn {
-        padding: 10px 14px;
-        border: 1px solid #393940;
-        border-radius: 8px;
-        background: #202025;
-        color: white;
+        padding: 10px 15px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.8);
+        color: var(--primary-deep);
         font-weight: 600;
+        transition: 0.25s ease;
       }
 
       .btn:hover {
-        background: #303037;
+        background: #fff;
+        border-color: var(--accent-gold-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(90, 6, 6, 0.08);
       }
 
       .btn-primary {
-        background: white;
-        color: #111;
-        border-color: white;
+        background: linear-gradient(
+          135deg,
+          var(--primary-crimson),
+          var(--primary-deep)
+        );
+        color: white;
+        border-color: rgba(241, 196, 15, 0.4);
+        box-shadow: 0 7px 20px rgba(90, 6, 6, 0.2);
       }
 
       .btn-primary:hover {
-        background: #ddd;
+        background: linear-gradient(135deg, var(--primary-deep), #3a0303);
+        color: white;
+        border-color: var(--accent-gold);
       }
 
       .btn-danger {
-        background: #271617;
-        color: #ffaaaa;
-        border-color: #653b3b;
+        background: #fff0f0;
+        color: #a00000;
+        border-color: rgba(139, 0, 0, 0.25);
+      }
+
+      .btn-danger:hover {
+        background: #8b0000;
+        color: white;
       }
 
       .btn-block {
         width: 100%;
+        padding: 14px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
       }
 
-      /* LAYOUT */
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* =========================================================
+   DASHBOARD LAYOUT
+   ========================================================= */
 
       .app {
         min-height: 100vh;
         display: grid;
-        grid-template-columns: 245px 1fr;
+        grid-template-columns: 250px 1fr;
       }
 
       .sidebar {
-        background: #0d0d10;
-        border-right: 1px solid #29292f;
-        padding: 25px 16px;
+        background: rgba(255, 255, 255, 0.78);
+        backdrop-filter: blur(16px);
+        border-right: 1px solid rgba(139, 0, 0, 0.1);
+        padding: 28px 17px;
         display: flex;
         flex-direction: column;
+        box-shadow: 5px 0 25px rgba(90, 6, 6, 0.035);
       }
 
       .brand {
-        font-size: 15px;
+        font-size: 16px;
         font-weight: 800;
-        letter-spacing: 1px;
-        padding: 0 10px 35px;
+        letter-spacing: 1.5px;
+        color: var(--primary-deep);
+        padding: 0 10px 38px;
       }
 
       .brand span {
         display: block;
         font-size: 10px;
-        color: #888;
-        margin-top: 5px;
+        color: var(--accent-gold-dark);
+        margin-top: 6px;
         letter-spacing: 2px;
       }
 
       .nav-label {
-        color: #666;
+        color: var(--text-muted);
         font-size: 10px;
+        font-weight: 700;
         letter-spacing: 2px;
         margin: 10px;
       }
@@ -186,42 +302,55 @@
         align-items: center;
         gap: 12px;
         width: 100%;
-        padding: 12px;
-        margin-bottom: 5px;
+        padding: 13px;
+        margin-bottom: 6px;
         border: 0;
-        border-radius: 8px;
+        border-radius: 10px;
         background: transparent;
-        color: #aaa;
+        color: var(--text-muted);
         text-align: left;
+        transition: 0.25s;
       }
 
       .nav-item:hover,
       .nav-item.active {
-        background: #202025;
-        color: white;
+        background: linear-gradient(
+          135deg,
+          rgba(139, 0, 0, 0.1),
+          rgba(241, 196, 15, 0.1)
+        );
+        color: var(--primary-deep);
+        font-weight: 700;
+      }
+
+      .nav-item.active {
+        border-left: 3px solid var(--accent-gold-dark);
       }
 
       .nav-count {
         margin-left: auto;
         font-size: 11px;
-        color: #999;
+        font-weight: 700;
+        color: var(--primary-crimson);
       }
 
       .sidebar-bottom {
         margin-top: auto;
         padding: 20px 10px 0;
-        border-top: 1px solid #29292f;
-        color: #777;
+        border-top: 1px solid var(--border);
+        color: var(--text-muted);
         font-size: 11px;
-        line-height: 1.7;
+        line-height: 1.8;
       }
 
-      /* MAIN */
+      /* =========================================================
+   MAIN CONTENT
+   ========================================================= */
 
       .main {
         padding: 35px;
         min-width: 0;
-        max-width: 1600px;
+        max-width: 1700px;
         width: 100%;
         margin: auto;
       }
@@ -232,16 +361,19 @@
         justify-content: space-between;
         gap: 15px;
         margin-bottom: 30px;
+        flex-wrap: wrap;
       }
 
       .page-title {
-        font-size: 27px;
-        letter-spacing: -1px;
-        margin-bottom: 5px;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+        color: var(--primary-deep);
+        margin-bottom: 6px;
       }
 
       .page-subtitle {
-        color: #92929d;
+        color: var(--text-muted);
         font-size: 12px;
       }
 
@@ -249,50 +381,83 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        color: #bbb;
+        color: var(--primary-deep);
         font-size: 12px;
+        font-weight: 600;
       }
 
-      /* STATISTICS */
+      /* =========================================================
+   STATISTICS
+   ========================================================= */
 
       .stats {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
-        margin-bottom: 25px;
+        gap: 16px;
+        margin-bottom: 26px;
       }
 
       .stat-card {
-        background: #111114;
-        border: 1px solid #29292f;
-        border-radius: 12px;
-        padding: 19px;
+        background: var(--surface);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 8px 25px rgba(90, 6, 6, 0.055);
+        position: relative;
+        overflow: hidden;
+        transition: 0.25s;
+      }
+
+      .stat-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 65px;
+        height: 65px;
+        background: radial-gradient(
+          circle,
+          rgba(241, 196, 15, 0.17),
+          transparent 70%
+        );
+      }
+
+      .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(90, 6, 6, 0.1);
       }
 
       .stat-label {
-        color: #92929d;
+        color: var(--text-muted);
         font-size: 12px;
+        font-weight: 500;
       }
 
       .stat-number {
-        font-size: 30px;
+        font-size: 32px;
         font-weight: 800;
-        margin-top: 10px;
+        color: var(--primary-deep);
+        margin-top: 12px;
         letter-spacing: -1px;
       }
 
-      /* INBOX */
+      /* =========================================================
+   INBOX PANEL
+   ========================================================= */
 
       .panel {
-        background: #111114;
-        border: 1px solid #29292f;
-        border-radius: 12px;
+        background: var(--surface);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        border-radius: 18px;
         overflow: hidden;
+        box-shadow: var(--shadow);
       }
 
       .panel-header {
-        padding: 19px;
-        border-bottom: 1px solid #29292f;
+        padding: 21px;
+        border-bottom: 1px solid var(--border);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -301,28 +466,43 @@
       }
 
       .panel-header h2 {
-        font-size: 15px;
+        font-size: 16px;
+        color: var(--primary-deep);
+        font-weight: 700;
       }
 
       .filters {
         display: flex;
-        gap: 8px;
+        gap: 9px;
         flex-wrap: wrap;
       }
 
       .filters input,
-      .filters select {
-        background: #09090b;
-        border: 1px solid #34343b;
-        color: white;
-        border-radius: 8px;
-        padding: 10px;
+      .filters select,
+      .modal-actions select {
+        background-color: rgba(255, 255, 255, 0.9);
+        border: 1.5px solid var(--border);
+        color: var(--text-dark);
+        border-radius: 10px;
+        padding: 11px 13px;
         outline: none;
+        transition: 0.2s;
+      }
+
+      .filters input:focus,
+      .filters select:focus,
+      .modal-actions select:focus {
+        border-color: var(--accent-gold-dark);
+        box-shadow: 0 0 0 3px rgba(241, 196, 15, 0.15);
       }
 
       .search {
-        width: 210px;
+        width: 220px;
       }
+
+      /* =========================================================
+   TABLE
+   ========================================================= */
 
       table {
         width: 100%;
@@ -332,23 +512,28 @@
 
       th {
         text-align: left;
-        padding: 14px 17px;
+        padding: 15px 17px;
         font-size: 10px;
-        color: #777;
+        color: var(--primary-deep);
         letter-spacing: 1px;
         text-transform: uppercase;
-        border-bottom: 1px solid #29292f;
+        background: rgba(139, 0, 0, 0.045);
+        border-bottom: 1px solid var(--border);
       }
 
       td {
-        padding: 15px 17px;
-        border-bottom: 1px solid #24242a;
+        padding: 16px 17px;
+        border-bottom: 1px solid rgba(139, 0, 0, 0.07);
         font-size: 12px;
-        color: #ddd;
+        color: var(--text-dark);
+      }
+
+      tbody tr {
+        transition: 0.2s;
       }
 
       tbody tr:hover {
-        background: #17171b;
+        background: rgba(241, 196, 15, 0.07);
       }
 
       .message-preview {
@@ -360,49 +545,58 @@
 
       .tag {
         display: inline-block;
-        padding: 5px 9px;
-        background: #24242a;
-        border: 1px solid #383840;
+        padding: 5px 10px;
+        background: rgba(139, 0, 0, 0.06);
+        border: 1px solid rgba(139, 0, 0, 0.12);
+        color: var(--primary-deep);
         border-radius: 20px;
         font-size: 10px;
+        font-weight: 600;
       }
 
       .status-select {
-        padding: 7px;
-        background: #17171b;
-        border: 1px solid #393940;
-        border-radius: 7px;
-        color: white;
+        padding: 8px;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        color: var(--primary-deep);
         font-size: 11px;
+        outline: none;
+        cursor: pointer;
       }
 
       .empty {
         padding: 55px 20px;
         text-align: center;
-        color: #888;
+        color: var(--text-muted);
       }
 
       .empty strong {
         display: block;
-        color: white;
+        color: var(--primary-deep);
         margin-bottom: 7px;
+        font-size: 15px;
       }
 
       .panel-footer {
-        padding: 14px 18px;
-        border-top: 1px solid #29292f;
+        padding: 15px 19px;
+        border-top: 1px solid var(--border);
         display: flex;
         justify-content: space-between;
-        color: #888;
+        gap: 10px;
+        color: var(--text-muted);
         font-size: 11px;
       }
 
-      /* DETAIL MODAL */
+      /* =========================================================
+   DETAIL MODAL
+   ========================================================= */
 
       .modal-backdrop {
         position: fixed;
         inset: 0;
-        background: #000b;
+        background: rgba(45, 10, 10, 0.45);
+        backdrop-filter: blur(5px);
         display: grid;
         place-items: center;
         padding: 18px;
@@ -412,12 +606,30 @@
       .modal {
         width: 100%;
         max-width: 600px;
-        background: #141418;
-        border: 1px solid #383840;
-        border-radius: 14px;
-        padding: 23px;
+        background: rgba(255, 255, 255, 0.97);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 20px;
+        padding: 26px;
         max-height: 90vh;
         overflow-y: auto;
+        box-shadow: 0 20px 60px rgba(50, 0, 0, 0.2);
+        animation: fadeInUp 0.3s ease;
+        position: relative;
+      }
+
+      .modal::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 25%;
+        width: 50%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent-gold),
+          transparent
+        );
       }
 
       .modal-header {
@@ -428,22 +640,24 @@
       }
 
       .modal-header h2 {
-        font-size: 17px;
+        font-size: 18px;
+        color: var(--primary-deep);
       }
 
       .modal-meta {
-        color: #888;
+        color: var(--text-muted);
         font-size: 11px;
         line-height: 1.8;
         margin-top: 18px;
       }
 
       .modal-message {
-        background: #1b1b20;
-        border: 1px solid #303037;
-        border-radius: 10px;
-        padding: 17px;
-        margin: 17px 0;
+        background: rgba(139, 0, 0, 0.035);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 18px;
+        margin: 18px 0;
+        color: var(--text-dark);
         white-space: pre-wrap;
         line-height: 1.8;
         overflow-wrap: anywhere;
@@ -455,25 +669,35 @@
         flex-wrap: wrap;
       }
 
-      .modal-actions select {
-        background: #09090b;
-        color: white;
-        border: 1px solid #34343b;
-        border-radius: 8px;
-        padding: 10px;
-      }
-
       .feedback {
-        color: #ffaaaa;
+        color: var(--primary-crimson);
         font-size: 12px;
         margin-top: 12px;
+        line-height: 1.6;
       }
 
-      /* RESPONSIVE */
+      /* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* =========================================================
+   RESPONSIVE
+   ========================================================= */
 
       @media (max-width: 900px) {
         .app {
-          grid-template-columns: 200px 1fr;
+          grid-template-columns: 205px 1fr;
         }
 
         .main {
@@ -493,7 +717,7 @@
         .sidebar {
           padding: 15px;
           border-right: 0;
-          border-bottom: 1px solid #29292f;
+          border-bottom: 1px solid var(--border);
         }
 
         .brand {
@@ -508,12 +732,14 @@
         .nav-list {
           display: flex;
           overflow-x: auto;
+          gap: 5px;
         }
 
         .nav-item {
           width: auto;
           white-space: nowrap;
           padding: 10px;
+          margin-bottom: 0;
         }
 
         .nav-count {
@@ -529,7 +755,7 @@
         }
 
         .page-title {
-          font-size: 22px;
+          font-size: 23px;
         }
 
         .admin-info span {
@@ -551,21 +777,42 @@
         }
       }
 
-      @media (max-width: 400px) {
+      @media (max-width: 420px) {
+        .login-card {
+          padding: 30px 22px;
+        }
+
         .stats {
-          gap: 8px;
+          gap: 9px;
         }
 
         .stat-card {
-          padding: 13px;
+          padding: 15px;
         }
 
         .stat-number {
-          font-size: 25px;
+          font-size: 26px;
         }
 
         .stat-label {
           font-size: 11px;
+        }
+
+        .panel-footer {
+          flex-direction: column;
+        }
+
+        .modal {
+          padding: 21px 17px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
         }
       }
     </style>
@@ -806,9 +1053,10 @@
       // SUPABASE CONFIGURATION
       // ==========================================
 
-      const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-      const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
-
+      const SUPABASE_URL = "https://ggjvgojgbatsowdqqvrf.supabase.co";
+      const SUPABASE_ANON_KEY =
+        "sb_publishable_PzYBmuQpa-Mlh3GfVIlGvg_8mpIAFw9";
+      const ADMIN_UID = "3bd362a2-ff4f-4510-a103-0ff23e9903c2";
       const TABLE = "open_talk_messages";
 
       const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -823,12 +1071,15 @@
       let activeFilter = "all";
       let selectedMessage = null;
       let realtimeChannel = null;
+      let currentAdminId = null;
 
       // ==========================================
       // AUTHENTICATION
       // ==========================================
 
       function showLogin() {
+        currentAdminId = null;
+
         $("loginScreen").classList.remove("hidden");
         $("app").classList.add("hidden");
 
@@ -838,13 +1089,32 @@
         }
       }
 
-      function showDashboard(session) {
+      async function handleSession(session) {
+        if (!session) {
+          showLogin();
+          return;
+        }
+
+        // Pastikan hanya UID admin yang bisa masuk
+        if (session.user.id !== ADMIN_UID) {
+          await db.auth.signOut();
+          showLogin();
+          $("loginFeedback").textContent =
+            "Akses ditolak. Akun ini bukan administrator.";
+          return;
+        }
+
+        // Hindari memuat dashboard berkali-kali
+        if (currentAdminId === session.user.id) return;
+
+        currentAdminId = session.user.id;
+
         $("loginScreen").classList.add("hidden");
         $("app").classList.remove("hidden");
 
         $("adminEmail").textContent = session.user.email || "Administrator";
 
-        loadMessages();
+        await loadMessages();
         setupRealtime();
       }
 
@@ -854,20 +1124,28 @@
         const button = $("loginButton");
 
         $("loginFeedback").textContent = "";
-
         button.disabled = true;
         button.textContent = "Memeriksa...";
 
-        const { error } = await db.auth.signInWithPassword({
-          email: $("email").value.trim(),
-          password: $("password").value,
-        });
+        try {
+          const { data, error } = await db.auth.signInWithPassword({
+            email: $("email").value.trim(),
+            password: $("password").value,
+          });
 
-        button.disabled = false;
-        button.textContent = "Masuk ke Dashboard";
+          if (error) throw error;
 
-        if (error) {
+          if (data.user.id !== ADMIN_UID) {
+            await db.auth.signOut();
+            throw new Error("Akses ditolak. Akun ini bukan administrator.");
+          }
+
+          await handleSession(data.session);
+        } catch (error) {
           $("loginFeedback").textContent = error.message;
+        } finally {
+          button.disabled = false;
+          button.textContent = "Masuk ke Dashboard";
         }
       });
 
@@ -877,11 +1155,7 @@
       });
 
       db.auth.onAuthStateChange((event, session) => {
-        if (session) {
-          showDashboard(session);
-        } else {
-          showLogin();
-        }
+        queueMicrotask(() => handleSession(session));
       });
 
       // ==========================================
@@ -896,14 +1170,11 @@
 
         if (error) {
           console.error(error);
-
           $("realtimeStatus").textContent = "Gagal mengambil data";
-
           return;
         }
 
         messages = data || [];
-
         renderDashboard();
       }
 
@@ -918,7 +1189,6 @@
 
         realtimeChannel = db
           .channel("open-talk-admin-realtime")
-
           .on(
             "postgres_changes",
             {
@@ -930,7 +1200,6 @@
               loadMessages();
             },
           )
-
           .subscribe((status) => {
             if (status === "SUBSCRIBED") {
               $("realtimeStatus").textContent = "● Realtime aktif";
@@ -961,7 +1230,6 @@
       function escapeHTML(value) {
         return String(value ?? "").replace(
           /[&<>"']/g,
-
           (char) =>
             ({
               "&": "&amp;",
@@ -1021,67 +1289,57 @@
         $("messageTable").innerHTML = filtered
           .map(
             (m) => `
+          <tr>
+            <td>
+              <div class="message-preview">
+                ${escapeHTML(m.message)}
+              </div>
+            </td>
 
-        <tr>
+            <td>
+              <span class="tag">
+                ${escapeHTML(m.category)}
+              </span>
+            </td>
 
-          <td>
-            <div class="message-preview">
-              ${escapeHTML(m.message)}
-            </div>
-          </td>
+            <td>
+              <span class="tag">
+                ${escapeHTML(m.destination)}
+              </span>
+            </td>
 
-          <td>
-            <span class="tag">
-              ${escapeHTML(m.category)}
-            </span>
-          </td>
+            <td>${formatDate(m.created_at)}</td>
 
-          <td>
-            <span class="tag">
-              ${escapeHTML(m.destination)}
-            </span>
-          </td>
+            <td>
+              <select
+                class="status-select"
+                data-status-id="${escapeHTML(m.id)}"
+                aria-label="Ubah status"
+              >
+                <option value="baru" ${
+                  m.status === "baru" ? "selected" : ""
+                }>Baru</option>
 
-          <td>${formatDate(m.created_at)}</td>
+                <option value="diproses" ${
+                  m.status === "diproses" ? "selected" : ""
+                }>Diproses</option>
 
-          <td>
+                <option value="selesai" ${
+                  m.status === "selesai" ? "selected" : ""
+                }>Selesai</option>
+              </select>
+            </td>
 
-            <select
-              class="status-select"
-              data-status-id="${escapeHTML(m.id)}"
-              aria-label="Ubah status"
-            >
-
-              <option value="baru" ${m.status === "baru" ? "selected" : ""}>
-                Baru
-              </option>
-
-              <option value="diproses" ${m.status === "diproses" ? "selected" : ""}>
-                Diproses
-              </option>
-
-              <option value="selesai" ${m.status === "selesai" ? "selected" : ""}>
-                Selesai
-              </option>
-
-            </select>
-
-          </td>
-
-          <td>
-
-            <button
-              class="btn"
-              data-open-id="${escapeHTML(m.id)}"
-            >
-              Lihat
-            </button>
-
-          </td>
-
-        </tr>
-
-      `,
+            <td>
+              <button
+                class="btn"
+                data-open-id="${escapeHTML(m.id)}"
+              >
+                Lihat
+              </button>
+            </td>
+          </tr>
+        `,
           )
           .join("");
 
@@ -1091,7 +1349,6 @@
           `${filtered.length} dari ${messages.length} pesan`;
 
         // DETAIL BUTTONS
-
         document.querySelectorAll("[data-open-id]").forEach((button) => {
           button.addEventListener("click", () => {
             openDetail(button.dataset.openId);
@@ -1099,7 +1356,6 @@
         });
 
         // INLINE STATUS UPDATE
-
         document.querySelectorAll("[data-status-id]").forEach((select) => {
           select.addEventListener("change", async () => {
             await updateStatus(select.dataset.statusId, select.value);
@@ -1116,7 +1372,6 @@
 
         if (error) {
           alert("Gagal mengubah status: " + error.message);
-
           return;
         }
 
@@ -1180,11 +1435,11 @@
 
         if (error) {
           alert("Gagal menghapus pesan: " + error.message);
-
           return;
         }
 
         $("detailModal").classList.add("hidden");
+        selectedMessage = null;
 
         await loadMessages();
       });
@@ -1210,9 +1465,7 @@
       // ==========================================
 
       $("searchInput").addEventListener("input", renderDashboard);
-
       $("categoryFilter").addEventListener("change", renderDashboard);
-
       $("destinationFilter").addEventListener("change", renderDashboard);
 
       // ==========================================
@@ -1226,16 +1479,6 @@
       // ==========================================
 
       async function initialize() {
-        if (
-          SUPABASE_URL.includes("YOUR_") ||
-          SUPABASE_ANON_KEY.includes("YOUR_")
-        ) {
-          $("loginFeedback").textContent =
-            "Masukkan Supabase URL dan Publishable/Anon Key terlebih dahulu.";
-
-          return;
-        }
-
         const { data, error } = await db.auth.getSession();
 
         if (error) {
@@ -1243,11 +1486,7 @@
           return;
         }
 
-        if (data.session) {
-          showDashboard(data.session);
-        } else {
-          showLogin();
-        }
+        await handleSession(data.session);
       }
 
       initialize();

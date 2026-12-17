@@ -55,56 +55,77 @@
 
     <!-- Supabase -->
 
+    <!-- SUPABASE SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <script>
-      const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-      const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+      // ==========================================
+      // SUPABASE CONFIGURATION
+      // ==========================================
+
+      const SUPABASE_URL = "https://ggjvgojgbatsowdqqvrf.supabase.co";
+
+      const SUPABASE_ANON_KEY =
+        "sb_publishable_PzYBmuQpa-Mlh3GfVIlGvg_8mpIAFw9";
 
       const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-      document
-        .getElementById("contact-form")
-        .addEventListener("submit", async (e) => {
-          e.preventDefault();
+      // ==========================================
+      // FORM SUBMISSION
+      // ==========================================
 
-          const form = e.target;
-          const status = document.getElementById("form-status");
-          const button = document.getElementById("submit-btn");
+      const contactForm = document.getElementById("contact-form");
+      const formStatus = document.getElementById("form-status");
+      const submitButton = document.getElementById("submit-btn");
 
-          const formData = new FormData(form);
+      contactForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
 
-          const category = formData.get("category");
-          const destination = formData.get("destination");
-          const message = formData.get("message").trim();
+        const formData = new FormData(contactForm);
 
-          if (!message) return;
+        const category = formData.get("category");
+        const destination = formData.get("destination");
+        const message = (formData.get("message") || "").trim();
 
-          button.disabled = true;
-          button.textContent = "Mengirim...";
-          status.textContent = "";
+        // Validasi
+        if (!category || !destination || !message) {
+          formStatus.textContent = "Mohon lengkapi semua bagian formulir.";
+          return;
+        }
 
+        // Loading
+        submitButton.disabled = true;
+        submitButton.textContent = "Mengirim...";
+        formStatus.textContent = "";
+
+        try {
+          // Kirim ke Supabase
           const { error } = await db.from("open_talk_messages").insert({
-            category,
-            destination,
-            message,
+            category: category,
+            destination: destination,
+            message: message,
             status: "baru",
           });
 
-          button.disabled = false;
-          button.textContent = "Kirim";
-
           if (error) {
-            console.error(error);
-            status.textContent = "Pesan gagal dikirim. Silakan coba lagi.";
-            return;
+            throw error;
           }
 
-          status.textContent =
+          // Berhasil
+          formStatus.textContent =
             "Terima kasih! Masukan anonim kamu berhasil dikirim.";
 
-          form.reset();
-        });
+          contactForm.reset();
+        } catch (error) {
+          console.error("Supabase Error:", error);
+
+          formStatus.textContent =
+            "Pesan gagal dikirim. Silakan coba beberapa saat lagi.";
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = "Kirim";
+        }
+      });
     </script>
   </body>
 </html>
