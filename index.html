@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>IMK Open Talk</title>
+    <link rel="stylesheet" href="CSS/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Rancho&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <h1>IMK Open Talk</h1>
+      <p></p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Ada Apa Hari Ini?</h2>
+
+        <form id="contact-form">
+          <select name="category" required>
+            <option value="">Pilih kategori</option>
+            <option value="Kinerja">Kinerja</option>
+            <option value="Fasilitas">Fasilitas</option>
+            <option value="Pelayanan">Pelayanan</option>
+          </select>
+
+          <select name="destination" required>
+            <option value="">Pilih tujuan</option>
+            <option value="Rektorat">Rektorat</option>
+            <option value="FDS">FDS</option>
+            <option value="FDD">FDD</option>
+            <option value="FDA">FDA</option>
+            <option value="FBW">FBW</option>
+            <option value="Pascasarjana">Pascasarjana</option>
+          </select>
+
+          <textarea
+            name="message"
+            placeholder="Tulis kritik atau saran..."
+            maxlength="3000"
+            required
+          ></textarea>
+
+          <button type="submit" id="submit-btn">Kirim</button>
+          <p id="form-status"></p>
+        </form>
+      </section>
+    </main>
+
+    <!-- Supabase -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+      const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+      const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      document
+        .getElementById("contact-form")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          const form = e.target;
+          const status = document.getElementById("form-status");
+          const button = document.getElementById("submit-btn");
+
+          const formData = new FormData(form);
+
+          const category = formData.get("category");
+          const destination = formData.get("destination");
+          const message = formData.get("message").trim();
+
+          if (!message) return;
+
+          button.disabled = true;
+          button.textContent = "Mengirim...";
+          status.textContent = "";
+
+          const { error } = await db.from("open_talk_messages").insert({
+            category,
+            destination,
+            message,
+            status: "baru",
+          });
+
+          button.disabled = false;
+          button.textContent = "Kirim";
+
+          if (error) {
+            console.error(error);
+            status.textContent = "Pesan gagal dikirim. Silakan coba lagi.";
+            return;
+          }
+
+          status.textContent =
+            "Terima kasih! Masukan anonim kamu berhasil dikirim.";
+
+          form.reset();
+        });
+    </script>
+  </body>
+</html>

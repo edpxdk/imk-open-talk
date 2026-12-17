@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMK Open Talk - Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: #09090b;
+        color: #f4f4f5;
+        font-size: 14px;
+      }
+
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* LOGIN */
+
+      .login-screen {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 400px;
+        background: #111114;
+        border: 1px solid #29292f;
+        border-radius: 16px;
+        padding: 32px;
+      }
+
+      .login-logo {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 35px;
+      }
+
+      .login-logo span {
+        display: block;
+        color: #888;
+        font-size: 10px;
+        margin-top: 5px;
+      }
+
+      .login-card h1 {
+        font-size: 25px;
+        margin-bottom: 8px;
+      }
+
+      .login-card p {
+        color: #92929d;
+        font-size: 12px;
+        line-height: 1.6;
+        margin-bottom: 25px;
+      }
+
+      .field {
+        margin-bottom: 17px;
+      }
+
+      .field label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 12px;
+        color: #bbb;
+      }
+
+      .field input {
+        width: 100%;
+        padding: 12px;
+        background: #09090b;
+        border: 1px solid #34343b;
+        border-radius: 8px;
+        color: white;
+        outline: none;
+      }
+
+      .field input:focus {
+        border-color: #aaa;
+      }
+
+      /* BUTTONS */
+
+      .btn {
+        padding: 10px 14px;
+        border: 1px solid #393940;
+        border-radius: 8px;
+        background: #202025;
+        color: white;
+        font-weight: 600;
+      }
+
+      .btn:hover {
+        background: #303037;
+      }
+
+      .btn-primary {
+        background: white;
+        color: #111;
+        border-color: white;
+      }
+
+      .btn-primary:hover {
+        background: #ddd;
+      }
+
+      .btn-danger {
+        background: #271617;
+        color: #ffaaaa;
+        border-color: #653b3b;
+      }
+
+      .btn-block {
+        width: 100%;
+      }
+
+      /* LAYOUT */
+
+      .app {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 245px 1fr;
+      }
+
+      .sidebar {
+        background: #0d0d10;
+        border-right: 1px solid #29292f;
+        padding: 25px 16px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .brand {
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        padding: 0 10px 35px;
+      }
+
+      .brand span {
+        display: block;
+        font-size: 10px;
+        color: #888;
+        margin-top: 5px;
+        letter-spacing: 2px;
+      }
+
+      .nav-label {
+        color: #666;
+        font-size: 10px;
+        letter-spacing: 2px;
+        margin: 10px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 5px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #aaa;
+        text-align: left;
+      }
+
+      .nav-item:hover,
+      .nav-item.active {
+        background: #202025;
+        color: white;
+      }
+
+      .nav-count {
+        margin-left: auto;
+        font-size: 11px;
+        color: #999;
+      }
+
+      .sidebar-bottom {
+        margin-top: auto;
+        padding: 20px 10px 0;
+        border-top: 1px solid #29292f;
+        color: #777;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+
+      /* MAIN */
+
+      .main {
+        padding: 35px;
+        min-width: 0;
+        max-width: 1600px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .page-title {
+        font-size: 27px;
+        letter-spacing: -1px;
+        margin-bottom: 5px;
+      }
+
+      .page-subtitle {
+        color: #92929d;
+        font-size: 12px;
+      }
+
+      .admin-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #bbb;
+        font-size: 12px;
+      }
+
+      /* STATISTICS */
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 25px;
+      }
+
+      .stat-card {
+        background: #111114;
+        border: 1px solid #29292f;
+        border-radius: 12px;
+        padding: 19px;
+      }
+
+      .stat-label {
+        color: #92929d;
+        font-size: 12px;
+      }
+
+      .stat-number {
+        font-size: 30px;
+        font-weight: 800;
+        margin-top: 10px;
+        letter-spacing: -1px;
+      }
+
+      /* INBOX */
+
+      .panel {
+        background: #111114;
+        border: 1px solid #29292f;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .panel-header {
+        padding: 19px;
+        border-bottom: 1px solid #29292f;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .panel-header h2 {
+        font-size: 15px;
+      }
+
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .filters input,
+      .filters select {
+        background: #09090b;
+        border: 1px solid #34343b;
+        color: white;
+        border-radius: 8px;
+        padding: 10px;
+        outline: none;
+      }
+
+      .search {
+        width: 210px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px;
+      }
+
+      th {
+        text-align: left;
+        padding: 14px 17px;
+        font-size: 10px;
+        color: #777;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #29292f;
+      }
+
+      td {
+        padding: 15px 17px;
+        border-bottom: 1px solid #24242a;
+        font-size: 12px;
+        color: #ddd;
+      }
+
+      tbody tr:hover {
+        background: #17171b;
+      }
+
+      .message-preview {
+        max-width: 260px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 5px 9px;
+        background: #24242a;
+        border: 1px solid #383840;
+        border-radius: 20px;
+        font-size: 10px;
+      }
+
+      .status-select {
+        padding: 7px;
+        background: #17171b;
+        border: 1px solid #393940;
+        border-radius: 7px;
+        color: white;
+        font-size: 11px;
+      }
+
+      .empty {
+        padding: 55px 20px;
+        text-align: center;
+        color: #888;
+      }
+
+      .empty strong {
+        display: block;
+        color: white;
+        margin-bottom: 7px;
+      }
+
+      .panel-footer {
+        padding: 14px 18px;
+        border-top: 1px solid #29292f;
+        display: flex;
+        justify-content: space-between;
+        color: #888;
+        font-size: 11px;
+      }
+
+      /* DETAIL MODAL */
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: #000b;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        z-index: 10;
+      }
+
+      .modal {
+        width: 100%;
+        max-width: 600px;
+        background: #141418;
+        border: 1px solid #383840;
+        border-radius: 14px;
+        padding: 23px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .modal-header h2 {
+        font-size: 17px;
+      }
+
+      .modal-meta {
+        color: #888;
+        font-size: 11px;
+        line-height: 1.8;
+        margin-top: 18px;
+      }
+
+      .modal-message {
+        background: #1b1b20;
+        border: 1px solid #303037;
+        border-radius: 10px;
+        padding: 17px;
+        margin: 17px 0;
+        white-space: pre-wrap;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+
+      .modal-actions select {
+        background: #09090b;
+        color: white;
+        border: 1px solid #34343b;
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .feedback {
+        color: #ffaaaa;
+        font-size: 12px;
+        margin-top: 12px;
+      }
+
+      /* RESPONSIVE */
+
+      @media (max-width: 900px) {
+        .app {
+          grid-template-columns: 200px 1fr;
+        }
+
+        .main {
+          padding: 25px 20px;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 650px) {
+        .app {
+          display: block;
+        }
+
+        .sidebar {
+          padding: 15px;
+          border-right: 0;
+          border-bottom: 1px solid #29292f;
+        }
+
+        .brand {
+          padding: 0 5px 15px;
+        }
+
+        .nav-label,
+        .sidebar-bottom {
+          display: none;
+        }
+
+        .nav-list {
+          display: flex;
+          overflow-x: auto;
+        }
+
+        .nav-item {
+          width: auto;
+          white-space: nowrap;
+          padding: 10px;
+        }
+
+        .nav-count {
+          display: none;
+        }
+
+        .main {
+          padding: 22px 14px;
+        }
+
+        .topbar {
+          align-items: flex-start;
+        }
+
+        .page-title {
+          font-size: 22px;
+        }
+
+        .admin-info span {
+          display: none;
+        }
+
+        .panel-header {
+          align-items: stretch;
+        }
+
+        .filters {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .search {
+          width: 100%;
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .stats {
+          gap: 8px;
+        }
+
+        .stat-card {
+          padding: 13px;
+        }
+
+        .stat-number {
+          font-size: 25px;
+        }
+
+        .stat-label {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- LOGIN -->
+
+    <section id="loginScreen" class="login-screen">
+      <form id="loginForm" class="login-card">
+        <div class="login-logo">
+          IMK OPEN TALK
+          <span>ADMINISTRATION PANEL</span>
+        </div>
+
+        <h1>Welcome back.</h1>
+        <p>Masuk untuk mengelola seluruh masukan anonim IMK Open Talk.</p>
+
+        <div class="field">
+          <label>Email admin</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="admin@email.com"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label>Password</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Masukkan password"
+            required
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary btn-block"
+          id="loginButton"
+        >
+          Masuk ke Dashboard
+        </button>
+
+        <div id="loginFeedback" class="feedback"></div>
+
+        <p style="margin-top: 20px; font-size: 10px">
+          Restricted access · IMK Open Talk
+        </p>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+
+    <div id="app" class="app hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          IMK OPEN TALK
+          <span>ADMIN DASHBOARD</span>
+        </div>
+
+        <div class="nav-label">MENU UTAMA</div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-filter="all">
+            <span>▦</span>
+            Semua Masukan
+            <span class="nav-count" id="navTotal">0</span>
+          </button>
+
+          <button class="nav-item" data-filter="baru">
+            <span>◉</span>
+            Pesan Baru
+            <span class="nav-count" id="navNew">0</span>
+          </button>
+
+          <button class="nav-item" data-filter="diproses">
+            <span>◷</span>
+            Diproses
+          </button>
+
+          <button class="nav-item" data-filter="selesai">
+            <span>✓</span>
+            Selesai
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          IMK Open Talk<br />
+          Anonymous Feedback System
+        </div>
+      </aside>
+
+      <main class="main">
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+          <div>
+            <h1 class="page-title">Inbox Masukan</h1>
+            <p class="page-subtitle">
+              Kelola kritik, saran, dan aspirasi secara anonim.
+            </p>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px">
+            <div class="admin-info">
+              <span id="adminEmail">Administrator</span>
+            </div>
+
+            <button class="btn" id="refreshButton">↻ Refresh</button>
+
+            <button class="btn" id="logoutButton">Keluar</button>
+          </div>
+        </header>
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+          <div class="stat-card">
+            <div class="stat-label">Total Masukan</div>
+            <div class="stat-number" id="totalCount">0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Pesan Baru</div>
+            <div class="stat-number" id="newCount">0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Sedang Diproses</div>
+            <div class="stat-number" id="progressCount">0</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Selesai</div>
+            <div class="stat-number" id="doneCount">0</div>
+          </div>
+        </section>
+
+        <!-- INBOX -->
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 id="tableTitle">Semua Masukan</h2>
+
+            <div class="filters">
+              <input
+                type="search"
+                id="searchInput"
+                class="search"
+                placeholder="Cari pesan..."
+              />
+
+              <select id="categoryFilter">
+                <option value="">Semua Kategori</option>
+                <option value="Kinerja">Kinerja</option>
+                <option value="Fasilitas">Fasilitas</option>
+                <option value="Pelayanan">Pelayanan</option>
+              </select>
+
+              <select id="destinationFilter">
+                <option value="">Semua Tujuan</option>
+                <option value="Rektorat">Rektorat</option>
+                <option value="FDS">FDS</option>
+                <option value="FDD">FDD</option>
+                <option value="FDA">FDA</option>
+                <option value="FBW">FBW</option>
+                <option value="Pascasarjana">Pascasarjana</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto">
+            <table>
+              <thead>
+                <tr>
+                  <th>Isi Pesan</th>
+                  <th>Kategori</th>
+                  <th>Tujuan</th>
+                  <th>Tanggal</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+
+              <tbody id="messageTable"></tbody>
+            </table>
+
+            <div id="emptyState" class="empty hidden">
+              <strong>Belum ada pesan</strong>
+              Masukan dari pengunjung akan muncul di sini.
+            </div>
+          </div>
+
+          <div class="panel-footer">
+            <span id="resultCount">0 pesan</span>
+            <span id="realtimeStatus">● Menghubungkan realtime...</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- DETAIL MODAL -->
+
+    <div id="detailModal" class="modal-backdrop hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Detail Masukan</h2>
+          <button class="btn" id="closeModal">Tutup</button>
+        </div>
+
+        <div class="modal-meta" id="detailMeta"></div>
+
+        <div class="modal-message" id="detailMessage"></div>
+
+        <div class="modal-actions">
+          <select id="detailStatus">
+            <option value="baru">Baru</option>
+            <option value="diproses">Diproses</option>
+            <option value="selesai">Selesai</option>
+          </select>
+
+          <button class="btn btn-primary" id="saveStatus">Simpan Status</button>
+
+          <button class="btn btn-danger" id="deleteMessage">Hapus Pesan</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+      // ==========================================
+      // SUPABASE CONFIGURATION
+      // ==========================================
+
+      const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+      const SUPABASE_ANON_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+
+      const TABLE = "open_talk_messages";
+
+      const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+      // ==========================================
+      // GLOBAL VARIABLES
+      // ==========================================
+
+      const $ = (id) => document.getElementById(id);
+
+      let messages = [];
+      let activeFilter = "all";
+      let selectedMessage = null;
+      let realtimeChannel = null;
+
+      // ==========================================
+      // AUTHENTICATION
+      // ==========================================
+
+      function showLogin() {
+        $("loginScreen").classList.remove("hidden");
+        $("app").classList.add("hidden");
+
+        if (realtimeChannel) {
+          db.removeChannel(realtimeChannel);
+          realtimeChannel = null;
+        }
+      }
+
+      function showDashboard(session) {
+        $("loginScreen").classList.add("hidden");
+        $("app").classList.remove("hidden");
+
+        $("adminEmail").textContent = session.user.email || "Administrator";
+
+        loadMessages();
+        setupRealtime();
+      }
+
+      $("loginForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const button = $("loginButton");
+
+        $("loginFeedback").textContent = "";
+
+        button.disabled = true;
+        button.textContent = "Memeriksa...";
+
+        const { error } = await db.auth.signInWithPassword({
+          email: $("email").value.trim(),
+          password: $("password").value,
+        });
+
+        button.disabled = false;
+        button.textContent = "Masuk ke Dashboard";
+
+        if (error) {
+          $("loginFeedback").textContent = error.message;
+        }
+      });
+
+      $("logoutButton").addEventListener("click", async () => {
+        await db.auth.signOut();
+        showLogin();
+      });
+
+      db.auth.onAuthStateChange((event, session) => {
+        if (session) {
+          showDashboard(session);
+        } else {
+          showLogin();
+        }
+      });
+
+      // ==========================================
+      // LOAD DATABASE
+      // ==========================================
+
+      async function loadMessages() {
+        const { data, error } = await db
+          .from(TABLE)
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          console.error(error);
+
+          $("realtimeStatus").textContent = "Gagal mengambil data";
+
+          return;
+        }
+
+        messages = data || [];
+
+        renderDashboard();
+      }
+
+      // ==========================================
+      // REALTIME
+      // ==========================================
+
+      function setupRealtime() {
+        if (realtimeChannel) {
+          db.removeChannel(realtimeChannel);
+        }
+
+        realtimeChannel = db
+          .channel("open-talk-admin-realtime")
+
+          .on(
+            "postgres_changes",
+            {
+              event: "*",
+              schema: "public",
+              table: TABLE,
+            },
+            () => {
+              loadMessages();
+            },
+          )
+
+          .subscribe((status) => {
+            if (status === "SUBSCRIBED") {
+              $("realtimeStatus").textContent = "● Realtime aktif";
+            } else {
+              $("realtimeStatus").textContent = "● Realtime menghubungkan...";
+            }
+          });
+      }
+
+      // ==========================================
+      // DATE FORMAT
+      // ==========================================
+
+      function formatDate(date) {
+        return new Date(date).toLocaleString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+
+      // ==========================================
+      // HTML ESCAPE
+      // ==========================================
+
+      function escapeHTML(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+
+          (char) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[char],
+        );
+      }
+
+      // ==========================================
+      // DASHBOARD RENDER
+      // ==========================================
+
+      function renderDashboard() {
+        const count = (status) =>
+          messages.filter((m) => m.status === status).length;
+
+        $("totalCount").textContent = messages.length;
+        $("newCount").textContent = count("baru");
+        $("progressCount").textContent = count("diproses");
+        $("doneCount").textContent = count("selesai");
+
+        $("navTotal").textContent = messages.length;
+        $("navNew").textContent = count("baru");
+
+        const search = $("searchInput").value.toLowerCase();
+        const category = $("categoryFilter").value;
+        const destination = $("destinationFilter").value;
+
+        const filtered = messages.filter((m) => {
+          const matchStatus =
+            activeFilter === "all" || m.status === activeFilter;
+
+          const matchSearch = (m.message || "").toLowerCase().includes(search);
+
+          const matchCategory = !category || m.category === category;
+
+          const matchDestination =
+            !destination || m.destination === destination;
+
+          return (
+            matchStatus && matchSearch && matchCategory && matchDestination
+          );
+        });
+
+        const titles = {
+          all: "Semua Masukan",
+          baru: "Pesan Baru",
+          diproses: "Pesan Diproses",
+          selesai: "Pesan Selesai",
+        };
+
+        $("tableTitle").textContent = titles[activeFilter];
+
+        $("messageTable").innerHTML = filtered
+          .map(
+            (m) => `
+
+        <tr>
+
+          <td>
+            <div class="message-preview">
+              ${escapeHTML(m.message)}
+            </div>
+          </td>
+
+          <td>
+            <span class="tag">
+              ${escapeHTML(m.category)}
+            </span>
+          </td>
+
+          <td>
+            <span class="tag">
+              ${escapeHTML(m.destination)}
+            </span>
+          </td>
+
+          <td>${formatDate(m.created_at)}</td>
+
+          <td>
+
+            <select
+              class="status-select"
+              data-status-id="${escapeHTML(m.id)}"
+              aria-label="Ubah status"
+            >
+
+              <option value="baru" ${m.status === "baru" ? "selected" : ""}>
+                Baru
+              </option>
+
+              <option value="diproses" ${m.status === "diproses" ? "selected" : ""}>
+                Diproses
+              </option>
+
+              <option value="selesai" ${m.status === "selesai" ? "selected" : ""}>
+                Selesai
+              </option>
+
+            </select>
+
+          </td>
+
+          <td>
+
+            <button
+              class="btn"
+              data-open-id="${escapeHTML(m.id)}"
+            >
+              Lihat
+            </button>
+
+          </td>
+
+        </tr>
+
+      `,
+          )
+          .join("");
+
+        $("emptyState").classList.toggle("hidden", filtered.length > 0);
+
+        $("resultCount").textContent =
+          `${filtered.length} dari ${messages.length} pesan`;
+
+        // DETAIL BUTTONS
+
+        document.querySelectorAll("[data-open-id]").forEach((button) => {
+          button.addEventListener("click", () => {
+            openDetail(button.dataset.openId);
+          });
+        });
+
+        // INLINE STATUS UPDATE
+
+        document.querySelectorAll("[data-status-id]").forEach((select) => {
+          select.addEventListener("change", async () => {
+            await updateStatus(select.dataset.statusId, select.value);
+          });
+        });
+      }
+
+      // ==========================================
+      // UPDATE STATUS
+      // ==========================================
+
+      async function updateStatus(id, status) {
+        const { error } = await db.from(TABLE).update({ status }).eq("id", id);
+
+        if (error) {
+          alert("Gagal mengubah status: " + error.message);
+
+          return;
+        }
+
+        await loadMessages();
+      }
+
+      // ==========================================
+      // DETAIL MESSAGE
+      // ==========================================
+
+      function openDetail(id) {
+        selectedMessage = messages.find((m) => m.id === id);
+
+        if (!selectedMessage) return;
+
+        $("detailMeta").textContent =
+          `Kategori: ${selectedMessage.category} | ` +
+          `Tujuan: ${selectedMessage.destination} | ` +
+          `Tanggal: ${formatDate(selectedMessage.created_at)}`;
+
+        $("detailMessage").textContent = selectedMessage.message;
+
+        $("detailStatus").value = selectedMessage.status;
+
+        $("detailModal").classList.remove("hidden");
+      }
+
+      $("closeModal").addEventListener("click", () => {
+        $("detailModal").classList.add("hidden");
+      });
+
+      // ==========================================
+      // SAVE STATUS FROM DETAIL
+      // ==========================================
+
+      $("saveStatus").addEventListener("click", async () => {
+        if (!selectedMessage) return;
+
+        await updateStatus(selectedMessage.id, $("detailStatus").value);
+
+        $("detailModal").classList.add("hidden");
+      });
+
+      // ==========================================
+      // DELETE MESSAGE
+      // ==========================================
+
+      $("deleteMessage").addEventListener("click", async () => {
+        if (!selectedMessage) return;
+
+        const confirmDelete = confirm(
+          "Yakin ingin menghapus pesan ini secara permanen?",
+        );
+
+        if (!confirmDelete) return;
+
+        const { error } = await db
+          .from(TABLE)
+          .delete()
+          .eq("id", selectedMessage.id);
+
+        if (error) {
+          alert("Gagal menghapus pesan: " + error.message);
+
+          return;
+        }
+
+        $("detailModal").classList.add("hidden");
+
+        await loadMessages();
+      });
+
+      // ==========================================
+      // NAVIGATION FILTER
+      // ==========================================
+
+      document.querySelectorAll("[data-filter]").forEach((button) => {
+        button.addEventListener("click", () => {
+          activeFilter = button.dataset.filter;
+
+          document.querySelectorAll("[data-filter]").forEach((item) => {
+            item.classList.toggle("active", item === button);
+          });
+
+          renderDashboard();
+        });
+      });
+
+      // ==========================================
+      // SEARCH & FILTER
+      // ==========================================
+
+      $("searchInput").addEventListener("input", renderDashboard);
+
+      $("categoryFilter").addEventListener("change", renderDashboard);
+
+      $("destinationFilter").addEventListener("change", renderDashboard);
+
+      // ==========================================
+      // REFRESH
+      // ==========================================
+
+      $("refreshButton").addEventListener("click", loadMessages);
+
+      // ==========================================
+      // INITIAL AUTH CHECK
+      // ==========================================
+
+      async function initialize() {
+        if (
+          SUPABASE_URL.includes("YOUR_") ||
+          SUPABASE_ANON_KEY.includes("YOUR_")
+        ) {
+          $("loginFeedback").textContent =
+            "Masukkan Supabase URL dan Publishable/Anon Key terlebih dahulu.";
+
+          return;
+        }
+
+        const { data, error } = await db.auth.getSession();
+
+        if (error) {
+          $("loginFeedback").textContent = error.message;
+          return;
+        }
+
+        if (data.session) {
+          showDashboard(data.session);
+        } else {
+          showLogin();
+        }
+      }
+
+      initialize();
+    </script>
+  </body>
+</html>
